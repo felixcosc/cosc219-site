@@ -59,7 +59,12 @@ export async function getTrailNames(ids) {
    ---------------------------------------------------------------------- */
 
 export async function getTrailSafe(id) {
-
+  try {
+    const result = await fetchTrail(id);
+    return result;
+  } catch (error) {
+    return null;
+  }
 }
 
 
@@ -77,7 +82,21 @@ export async function getTrailSafe(id) {
    ---------------------------------------------------------------------- */
 
 export async function loadSome(ids) {
-
+  const promises = id.map(id => fetchTrail(id));
+  const trails = await Promise.allSettled(promises);
+  const loaded = [];
+  let failed = 0;
+  trails.forEach(result => {
+    if(result.status === "fulfilled") {
+      loaded.push(result.value.name);
+    } else {
+      failed++;
+    }
+  });
+  return {
+    loaded,
+    failed
+  };
 }
 
 
