@@ -112,7 +112,10 @@ export async function loadSome(ids) {
    ---------------------------------------------------------------------- */
 
 export async function withTimeout(promise, ms) {
-
+  const timeout = delay(ms).then(() => {
+    throw new Error("Timed out");
+  });
+  return await Promise.race([promise, timeout]);
 }
 
 
@@ -133,5 +136,14 @@ export async function withTimeout(promise, ms) {
    ---------------------------------------------------------------------- */
 
 export function uiState({ loading, error, items }) {
-
+  if(loading === true){
+    return "loading";
+  }
+  if(error){
+    return "error";
+  }
+  if(!items || items.length === 0){
+    return "empty";
+  }
+  return "loaded";
 }
