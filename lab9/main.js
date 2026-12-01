@@ -9,11 +9,13 @@ import { TRAIL_IDS, fetchTrail } from "./api.js";
 import { uiState } from "./app.js";
 
 /* Collect the four state panels by id. */
-const loadingPanel = document.getElementById("loading");
-const errorPanel = document.getElementById("error");
-const emptyPanel = document.getElementById("empty");
-const loadedPanel = document.getElementById("loaded");
-
+const loadingPanel = document.getElementById("state-loading");
+const errorPanel = document.getElementById("state-error");
+const emptyPanel = document.getElementById("state-empty");
+const loadedPanel = document.getElementById("state-loaded");
+const template = document.getElementById("trail-card-template");
+const trailList = document.getElementById("trail-list");
+const loadButton = document.getElementById("load-button");
 /* show(state) — toggle d-none so exactly ONE panel is visible.
 
    Bootstrap's d-none is display:none, so this needs no CSS of your own:
@@ -32,7 +34,7 @@ function showState(name){
    contains no data. The trail's name and description go in AFTERWARDS
    with textContent. Lab 7's rule has not changed. */
 function renderTrail(trail){
-  const template = document.getElementById("trail-card-template");
+  
   const card = template.content.cloneNode(true);
   const title = card.querySelector(".card-title");
   const description = card.querySelector(".card-text");
@@ -51,14 +53,35 @@ function renderTrail(trail){
 */
 async function loadTrails(){
   showState("loading");
-  const trails = await Promise.all(
-    TRAIL_IDS.map(id => fetchTrail(id))
-  );
-  const state = uiState({
-    loading: false,
-    error: null,
-    items: trails
-  });
+  try {
+    const selectedRating = document.getElementById("rating-select").value;
+    const searchTerm = document.getElementById("search-input").value.trim().toLowerCase();
+    const trails = await Promise.all(
+      TRAIL_IDS.map(id => fetchTrail(id))
+    );
+    const filteredTrails = trails.filter(trail => {
+      const matchesRating = selectedRating === "all" || trail.rating === selectedRating;
+      const matchesSearch = trail.name.toLowerCase().includes(searchTerm);
+      return matchesRating && matchesSearch;
+    });
+    const state = uiState({
+      loading: false,
+      error: null,
+      items: filteredTrails
+    });
+    trailList.replaceChildren();
+    if(state === "loaded"){
+      filteredTrails.forEach(trail => {
+        trailList.append(renderTrail(trail));
+      });
+    }
+    showState(state);
+  } catch(error){
+    errorPanel.textContent = error.message;
+    showState("error");
+  }
 }
 
 /* Wire the Load button, then call load() once so the page is not blank. */
+loadButton.addEventListener("click", loadTrails);
+loadTrails();

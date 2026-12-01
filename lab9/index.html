@@ -7,7 +7,8 @@
 
   <!-- Link Bootstrap's CSS here. Use the CDN link from the Lecture 18 slides,
        and check the version is still current. -->
-
+	<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
   <script type="module" src="main.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function() {
 						if (document.documentElement.hasAttribute('lang')) {
@@ -165,41 +166,91 @@
 
 					var url = '/d2l/customization/pearsonlti/6606/Launch' + query;(target == '_blank') ? window.open( url, '_blank' ) : location.replace( url );}</script></head>
 <body>
- <main>
-  <template id="trail-card-template">
-	<div class="card">
-		<div class="card-body">
-			<h5 class="card-title"></h5>
-			<p class="card-text"></p>
-		</div>
+<nav class="navbar navbar-expand-md bg-light">
+	<div class="container">
+		<a class="navbar-brand" href="#">Trail Finder</a>
+		<button class="navbar-toggler" type="button"
+		data-bs-toggle="collapse"
+		data-bs-target="#navbarContent"
+		aria-controls="navbarContent"
+		aria-expanded="false"
+		aria-label="Open menu">
+		<span class="navbar-toggler-icon"></span>
+	</button>
+	<div class="collapse navbar-collapse" id="navbarContent">
+		<ul class="navbar-nav ms-auto">
+			<li class="nav-item">
+				<a class="nav-link active" href="#">Home</a>
+			</li>
+		</ul>
 	</div>
-  </template>
-  <!-- A navbar that collapses on small screens.
-       You need .navbar, .navbar-toggler and .navbar-collapse, wired with the
-       data-bs-* attributes. Bootstrap's JavaScript does the rest. -->
-
-
-  <!-- The page content, in a .container.
-
-       A .row with:
-         · a search text field   col-12 col-md-6
-         · a rating select       col-12 col-md-4
-         · a Load button         col-12 col-md-2
-       Gutters with g-3, not margins of your own.
-       Every control needs a real <label> — form-label is styling, not a label. -->
-
-
-  <!-- The four state panels. Give each one an id so you can show and hide it,
-       and start them all with d-none.
-
-         #state-loading   a .spinner-border, with .visually-hidden text inside
-         #state-error     an .alert.alert-danger
-         #state-empty     a message
-         #state-loaded    the .row that holds the cards, using
-                          row-cols-1 row-cols-md-2 row-cols-lg-3 -->
-
-
-  <!-- Bootstrap's JavaScript bundle goes here, at the end of the body. -->
- </main>
+	</div>
+</nav>
+<main>
+  <div class="container py-4">
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <label for="search-input" class="form-label">
+          Search
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          id="search-input"
+          placeholder="Search name">
+      </div>
+      <div class="col-12 col-md-4">
+        <label for="rating-select" class="form-label">
+          Difficulty
+        </label>
+        <select class="form-select" id="rating-select">
+          <option value="all">All difficulties</option>
+          <option value="easy">Easy</option>
+          <option value="moderate">Moderate</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-2">
+        <label class="form-label d-block">&nbsp;</label>
+        <button
+          id="load-button"
+          type="button"
+          class="btn btn-primary w-100">
+          Load
+        </button>
+      </div>
+    </div>
+    <div id="state-loading" class="d-none mt-4">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading trails.</span>
+      </div>
+    </div>
+    <div id="state-error" class="alert alert-danger d-none mt-4">
+      A problem ocurred.
+    </div>
+    <div id="state-empty" class="d-none mt-4">
+      No trails found.
+    </div>
+    <div id="state-loaded" class="d-none mt-4">
+      <div
+        id="trail-list"
+        class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+      </div>
+    </div>
+    <template id="trail-card-template">
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"></h5>
+            <p class="card-text"></p>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</main>
+   <!-- Bootstrap's JavaScript bundle goes here, at the end of the body. -->
+   <script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@ export async function getTrailSafe(id) {
    ---------------------------------------------------------------------- */
 
 export async function loadSome(ids) {
-  const promises = id.map(id => fetchTrail(id));
+  const promises = ids.map(id => fetchTrail(id));
   const trails = await Promise.allSettled(promises);
   const loaded = [];
   let failed = 0;
