@@ -38,6 +38,9 @@ The report tells me that I successfully wrote and called all my functions proper
 ## Lab 7 additions
 I use my event listener specifically on the list and not the buttons to not need to attach a new listener each time the list updates, as well as streamlining my code better. Not guarding against corrupt data could make the app crash on loadup causing issues with everything else, I used a try catch to make sure the JSON data is valid.
 
+## Lab 9 additions
+Promise.all() should be used when I need every operation to succeed, Promise.allSettled() for when I want to collect the results, and be able to log failures as well. Utilizing the bootstrap grid system saved me a lot of time and work, being able to create a consistent layout without needing to write CSS for every screen size. 
+
 ### AI Use Declaration
 I used chatGPT to help explain HTML elements to further my understanding so I implemented them properly. When I was unable to understand an error being thrown up with a paragraph crossing over with a list, I used chatGPT to identify this for me and explain why I cannot do this. I did not use chatGPT to do my assignment for me in other way, only as an information tool.
 
@@ -50,3 +53,5 @@ Lab 5 addendum: I used chatGPT the same way as above in Lab 4.
 Lab 6 addendum: Same as Lab 4 and 5. I also learned about the method toFixed(), which I do not believe we learned in class, which I utilized
 
 Lab 7 addendum: In trails.js I could not figure out how exactly you wanted me to generate an ID, so I asked chatGPT how to go about doing so and it provided me the method crypto.randomUUID() which generates a random one every time.
+
+Lab 9 addendum: I used chatGPT for help understanding concepts, I also fed it the code I wrote to help me do some debugging I could not figure out, and also ask for further suggestions (nothing that did the work for me, just for refining purposes.)
